@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layout 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI';
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ade4f8;
+        }
+
+        .cover {
+            background-color: #d6f2fd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 650px;
+            width: 60%;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .container {
+            border: 2px solid white;
+            display: flex;
+            height: 630px;
+            width: 98%;
+            gap: 40px;
+            border-radius: 10px;
+            z-index: 5;
+        }
+
+        .imgcon {
+            margin-top: 50px;
+            margin-left: 40px;
+            border-radius: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: white;
+            height: 150px;
+            width: 150px;
+        }
+
+        .imgcon>img {
+            border-radius: 200px;
+            height: 130px;
+            width: 130px;
+        }
+
+        .textcon {
+            display: flex;
+            flex-direction: column;
+            margin-top: 70px;
+            gap: 50px;
+        }
+
+        #head {
+            font-size: 40px;
+        }
+
+        #social {
+            font-size: 20px;
+            color: rgb(68, 68, 68);
+        }
+
+        #desc {
+            font-size: 30px;
+            color: rgb(78, 78, 78);
+        }
+
+        .stats {
+            display: flex;
+            gap: 60px;
+        }
+
+        .count {
+            font-weight: 900;
+        }
+
+        .title {
+            font-weight: 700;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            height: 70px;
+            width: 35%;
+            border: 2px solid black;
+            border-radius: 10px;
+            background-color: transparent;
+            font-weight: 600;
+            font-size: 20px;
+            font-family: Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        #flw {
+            background-color: black;
+            color: white;
+        }
+
+        .bubbles {
+            width: 0;
+        }
+
+        .bubble {
+            position: relative;
+            height: 400px;
+            width: 400px;
+            background-color: aqua;
+            border-radius: 10000px;
+            top: -200px;
+            right: -90px;
+            z-index: 2;
+        }
+
+        .bubble2 {
+            background-color: white;
+            z-index: 1;
+            top: -470px;
+            right: -200px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cover">
+        <div class="container">
+
+            <div class="imgcon">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="img">
+            </div>
+            <div class="textcon">
+                <div class="up">
+
+                    <h1 id="head">Bradely Steve</h1>
+                    <h2 id="social">@bradsteve</h2>
+                </div>
+                <p id="desc">I am a Frontend Devloper, follow me to be the <br> first who see my new work.</p>
+                <div class="stats">
+                    <div class="box box1">
+                        <h2 class="count">15K</h2>
+                        <h3 class="title">Views</h3>
+                    </div>
+                    <div class="box box2">
+                        <h2 class="count">82</h2>
+                        <h3 class="title">Projects</h3>
+                    </div>
+                    <div class="box box3">
+                        <h2 class="count">1.3M</h2>
+                        <h3 class="title">Followers</h3>
+                    </div>
+                </div>
+                <div class="buttons">
+                    <button class="btn" id="flw">Follow</button>
+                    <button class="btn">View Profile</button>
+                </div>
+            </div>
+            <div class="bubbles">
+                <div class="bubble bubble1"></div>
+                <div class="bubble bubble2"></div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

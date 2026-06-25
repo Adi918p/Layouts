@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layout 1</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI';
+        }
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #d4d4d4;
+        }
+        .container{
+            background-color: white;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            overflow: hidden;
+            width: 30%;
+            border-radius: 30px;
+        }
+        #banner{
+            height: 300px ;
+            width: 100%;
+        }
+        #pic{
+            position: absolute;
+            top: 280px;
+            right: 860px;
+            border-radius: 150px;
+            height: 200px;
+            width: 200px;
+        }
+        .text{
+            margin-top: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .para{
+            font-size: 20px;
+        }
+        #name{
+            font-weight: bold;
+            font-size: 30px;
+        }
+        .info{
+            display: flex;
+        }
+        .logo{
+            height: 24px;
+        }
+        .ifo{
+            display: flex;
+        }
+        .box{
+            border: 1px solid grey;
+            background-color: rgb(231, 231, 231);
+            width: 287px;
+            height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .ibox{
+            background-color: #fff;
+            border: none;
+            width: 207px;
+            flex-direction: row;
+            gap: 7px;
+        }
+        .count{
+            font-weight: bolder;
+            font-size: 20px;
+        }
+        .fcon{display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #64bc7f;
+            width: 577px;
+            height: 70px;
+
+        }
+        a{
+            font-size: 25px;
+            text-decoration: none;
+            color: black;
+            cursor: pointer;
+        }
+        #mail{
+            font-size: 20px;
+            font-weight: 700;
+        }
+        #follow{
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+            <img src="https://images.unsplash.com/photo-1780789593647-445af655d35e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" id="banner">
+            <div class="center">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="img" id="pic">
+                <div class="text">
+                    <h2 id="name">Ann Lovefully</h2>
+                    <p class="para">Designer, Cat Lover, Bookworm Apple pie fantastic <br> and natural enthusiast</p>
+                </div>
+                
+                <div class="info">
+                    <div class="box ibox">
+                        <img src="https://cdn-icons-png.flaticon.com/512/17193/17193420.png" alt="" class="logo">
+                        <h3>Hungary</h3>
+                    </div>
+                    <div class="box ibox">
+                        <img src="https://cdn-icons-png.flaticon.com/512/11502/11502370.png" alt="" class="logo">
+                        <a href="#" id="mail">Send E-mail</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ifo">
+                <div class="box">
+                    <h3 class="count">8,100</h3>
+                    <p class="para">Followers</p>
+                </div>
+                <div class="box">
+                    <h3 class="count">3,650</h3>
+                    <p class="para">Following</p>
+                </div>
+            </div>
+            <div class="fcon">
+                <a id="follow">Follow</a>
+            </div>
+
+    </div>
+</body>
+</html>

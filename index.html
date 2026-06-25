@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aditya — Layout Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #0D0D0D;
+      --paper:  #F7F4EE;
+      --gold:   #C9A84C;
+      --slate:  #4A4A5A;
+      --dim:    rgba(247,244,238,0.08);
+      --serif:  'Cormorant Garamond', Georgia, serif;
+      --sans:   'DM Sans', system-ui, sans-serif;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--sans);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ── */
+    header {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 72px 32px 56px;
+      border-bottom: 1px solid rgba(201,168,76,0.18);
+    }
+
+    .eyebrow {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 6vw, 4.4rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin-bottom: 18px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .tagline {
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: rgba(247,244,238,0.5);
+      letter-spacing: 0.04em;
+      line-height: 1.7;
+      max-width: 460px;
+    }
+
+    /* ── GRID ── */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 60px 32px 100px;
+    }
+
+    .section-label {
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 32px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--dim);
+      border: 1px solid rgba(247,244,238,0.07);
+      border-top: 2px solid var(--gold);
+      padding: 28px 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: background 0.25s ease, border-color 0.25s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card:hover {
+      background: rgba(201,168,76,0.06);
+      border-color: rgba(247,244,238,0.12);
+      border-top-color: var(--gold);
+    }
+
+    .card-tag {
+      font-size: 0.64rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .card-title {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--paper);
+      position: relative;
+      display: inline-block;
+    }
+
+    .card-title::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.35s ease;
+    }
+
+    .card:hover .card-title::after { width: 100%; }
+
+    .card-desc {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: rgba(247,244,238,0.45);
+      line-height: 1.65;
+      flex-grow: 1;
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(247,244,238,0.4);
+      margin-top: 4px;
+      transition: color 0.2s;
+    }
+
+    .card:hover .card-cta { color: var(--gold); }
+
+    .card-cta svg {
+      width: 12px;
+      height: 12px;
+      transition: transform 0.2s;
+    }
+
+    .card:hover .card-cta svg { transform: translateX(3px); }
+
+    /* ── FOOTER ── */
+    footer {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 32px 48px;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-name {
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: rgba(247,244,238,0.3);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-note {
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(247,244,238,0.18);
+    }
+
+    @media (max-width: 560px) {
+      header { padding: 48px 20px 40px; }
+      main   { padding: 40px 20px 72px; }
+      footer { padding: 20px 20px 40px; }
+      .grid  { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p class="eyebrow">Design Portfolio &nbsp;·&nbsp; Aditya</p>
+    <h1>Layouts &amp; <em>Interfaces</em></h1>
+    <p class="tagline">A curated collection of web interfaces, dashboards, and landing pages built across different aesthetic directions.</p>
+  </header>
+
+  <main>
+    <p class="section-label">Selected Works</p>
+
+    <div class="grid">
+
+      <!-- Card 1 -->
+      <a class="card" href="https://adi918p.github.io/Portfolio" target="_blank" rel="noopener">
+        <span class="card-tag">Portfolio</span>
+        <span class="card-title">Personal Portfolio</span>
+        <p class="card-desc">Main developer portfolio showcasing projects, skills, and background in cybersecurity and full-stack development.</p>
+        <span class="card-cta">Visit <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+
+      <!-- Card 2 — replace href with your Evently URL -->
+      <a class="card" href="https:/event-ly.in" target="_blank" rel="noopener">
+        <span class="card-tag">Event Platform</span>
+        <span class="card-title">Evently</span>
+        <p class="card-desc">Full-stack event management platform with QR ticketing, email notifications, and a gen-z dark aesthetic.</p>
+        <span class="card-cta">Visit <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+
+      <!-- Card 3 -->
+      <a class="card" href="Layout 1/index.html" target="_blank" rel="noopener">
+        <span class="card-tag">Layout</span>
+        <span class="card-title">Layout 1</span>
+        <p class="card-desc">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Praesentium.</p>
+        <span class="card-cta">Visit <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+
+      <!-- Card 4 -->
+      <a class="card" href="Layout 2/index.html" target="_blank" rel="noopener">
+        <span class="card-tag">Layout Page</span>
+        <span class="card-title">Layput 2</span>
+        <p class="card-desc">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Praesentium.</p>
+        <span class="card-cta">Visit <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+
+      <!-- Card 5 -->
+      <a class="card" href="Layout 3/index.html" target="_blank" rel="noopener">
+        <span class="card-tag">Layout</span>
+        <span class="card-title">Layout 3</span>
+        <p class="card-desc">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Praesentium.</p>
+        <span class="card-cta">Visit <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+
+      <!-- Card 6 -->
+      <a class="card" href="Website/index.html" target="_blank" rel="noopener">
+        <span class="card-tag">Layout UI</span>
+        <span class="card-title">Sample Website Layout</span>
+        <p class="card-desc">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Praesentium.</p>
+        <span class="card-cta">Visit <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+
+    </div>
+  </main>
+
+  <footer>
+    <span class="footer-name">Aditya &mdash; Lovely Professional University</span>
+    <span class="footer-note">B.Tech CSE &nbsp;·&nbsp; 2024–2028</span>
+  </footer>
+
+</body>
+</html>
